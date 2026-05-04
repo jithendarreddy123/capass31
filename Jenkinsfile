@@ -15,7 +15,15 @@ pipeline {
   stages {
     stage('Checkout') {
       steps {
-        checkout scm
+        git branch: 'main', url: 'https://github.com/jithendarreddy123/capass31.git'
+      }
+    }
+
+    stage('Clean Old Containers') {
+      steps {
+        script {
+          runCommand('docker compose down --remove-orphans')
+        }
       }
     }
 
@@ -64,12 +72,15 @@ pipeline {
           }
         }
       }
-      post {
-        always {
-          script {
-            runCommand('docker compose down')
-          }
-        }
+    }
+  }
+
+  post {
+    always {
+      script {
+        runCommand('docker compose ps')
+        runCommand('docker compose logs --no-color --tail=100')
+        runCommand('docker compose down --remove-orphans')
       }
     }
   }

@@ -3,6 +3,9 @@ pipeline {
 
   environment {
     COMPOSE_PROJECT_NAME = 'react-crud-demo'
+    API_PORT = '5050'
+    FRONTEND_PORT = '8081'
+    DB_PORT = '55432'
   }
 
   options {
@@ -55,7 +58,7 @@ pipeline {
         script {
           runCommand('docker compose up -d')
           if (isUnix()) {
-            sh 'curl --retry 30 --retry-delay 2 --retry-all-errors http://localhost:5000/api/health'
+            sh 'curl --retry 30 --retry-delay 2 --retry-all-errors http://localhost:${API_PORT}/api/health'
           } else {
             bat 'powershell -ExecutionPolicy Bypass -File scripts/smoke-test.ps1'
           }

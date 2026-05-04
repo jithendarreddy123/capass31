@@ -2,9 +2,9 @@
 
 This project demonstrates a full CRUD React app running as a multi-container Docker application:
 
-- `frontend`: React + Vite served by Nginx on `http://localhost:3000`
-- `api`: Node.js + Express REST API on `http://localhost:5000`
-- `db`: PostgreSQL database on port `5432`
+- `frontend`: React + Vite served by Nginx on `http://localhost:8081`
+- `api`: Node.js + Express REST API on `http://localhost:5050`
+- `db`: PostgreSQL database on host port `55432`
 
 ## Run Locally With Docker
 
@@ -15,7 +15,16 @@ docker compose up --build
 Open:
 
 ```text
-http://localhost:3000
+http://localhost:8081
+```
+
+If any of those ports are already used, choose your own:
+
+```powershell
+$env:FRONTEND_PORT="8082"
+$env:API_PORT="5051"
+$env:DB_PORT="55433"
+docker compose up --build
 ```
 
 ## CRUD Demo

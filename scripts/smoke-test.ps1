@@ -1,6 +1,7 @@
 $ErrorActionPreference = "Stop"
 
-$healthUrl = "http://localhost:5000/api/health"
+$apiPort = if ($env:API_PORT) { $env:API_PORT } else { "5050" }
+$healthUrl = "http://localhost:$apiPort/api/health"
 $maxAttempts = 30
 
 for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {

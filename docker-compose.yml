@@ -16,7 +16,7 @@ services:
       timeout: 5s
       retries: 5
     ports:
-      - "5432:5432"
+      - "${DB_PORT:-55432}:5432"
 
   api:
     build:
@@ -34,7 +34,7 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "5000:5000"
+      - "${API_PORT:-5050}:5000"
 
   frontend:
     build:
@@ -46,7 +46,7 @@ services:
     depends_on:
       - api
     ports:
-      - "3000:80"
+      - "${FRONTEND_PORT:-8081}:80"
 
 volumes:
   postgres_data:
